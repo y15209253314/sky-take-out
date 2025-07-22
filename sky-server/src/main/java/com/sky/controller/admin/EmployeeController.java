@@ -20,6 +20,7 @@ import java.util.Map;
 
 /**
  * 员工管理
+ * @author Yee
  */
 @RestController
 @RequestMapping("/admin/employee")
@@ -28,14 +29,15 @@ public class EmployeeController {
 
     @Autowired
     private EmployeeService employeeService;
+
     @Autowired
     private JwtProperties jwtProperties;
 
     /**
      * 登录
      *
-     * @param employeeLoginDTO
-     * @return
+     * @param employeeLoginDTO 员工登录信息
+     * @return 员工登录结果
      */
     @PostMapping("/login")
     public Result<EmployeeLoginVO> login(@RequestBody EmployeeLoginDTO employeeLoginDTO) {
@@ -64,7 +66,7 @@ public class EmployeeController {
     /**
      * 退出
      *
-     * @return
+     * @return 注销结果
      */
     @PostMapping("/logout")
     public Result<String> logout() {
