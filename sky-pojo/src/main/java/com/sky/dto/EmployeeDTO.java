@@ -4,6 +4,9 @@ import lombok.Data;
 
 import java.io.Serializable;
 
+/**
+ * @author Yee
+ */
 @Data
 public class EmployeeDTO implements Serializable {
 

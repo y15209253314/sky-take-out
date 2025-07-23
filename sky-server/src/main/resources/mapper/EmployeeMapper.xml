@@ -12,7 +12,7 @@
          order by create_time desc
     </select>
     
-    <update id="updateEmployeeStatus" parameterType="Employee">
+    <update id="updateEmployeeInfo" parameterType="Employee">
         update employee
         <set>
             <if test="name != null">
