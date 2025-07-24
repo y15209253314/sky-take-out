@@ -1,11 +1,20 @@
 package com.sky.service.impl;
 
+import com.github.pagehelper.Page;
+import com.github.pagehelper.PageHelper;
+import com.sky.constant.MessageConstant;
+import com.sky.constant.StatusConstant;
 import com.sky.dto.DishDTO;
+import com.sky.dto.DishPageQueryDTO;
 import com.sky.entity.Dish;
 import com.sky.entity.DishFlavor;
+import com.sky.exception.DeletionNotAllowedException;
 import com.sky.mapper.DishFlavorMapper;
 import com.sky.mapper.DishMapper;
+import com.sky.mapper.SetMealDishMapper;
+import com.sky.result.PageResult;
 import com.sky.service.DishService;
+import com.sky.vo.DishVO;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -27,6 +36,9 @@ public class DishServiceImpl implements DishService {
     @Autowired
     private DishFlavorMapper dishFlavorMapper;
 
+    @Autowired
+    private SetMealDishMapper setMealDishMapper;
+
     @Override
     @Transactional
     public void saveDishWithFlavor(DishDTO dishDTO) {
@@ -42,6 +54,39 @@ public class DishServiceImpl implements DishService {
             flavors.forEach(flavor -> flavor.setDishId(dishId));
             dishFlavorMapper.insertFlavorBatch(flavors);
         }
+
+    }
+
+    @Override
+    public PageResult queryDishPage(DishPageQueryDTO dishPageQueryDTO) {
+        PageHelper.startPage(dishPageQueryDTO.getPage(), dishPageQueryDTO.getPageSize());
+        Page<DishVO> dishPage = dishMapper.pageQuery(dishPageQueryDTO);
+        return new PageResult(dishPage.getTotal(), dishPage);
+    }
+
+    @Override
+    @Transactional
+    public void deleteDish(List<Long> dishIds) {
+        List<Long> usingDishIds = dishMapper.getDishIsUsing(StatusConstant.ENABLE);
+        for (Long dishId : dishIds) {
+            if (usingDishIds.contains(dishId)) {
+                throw new DeletionNotAllowedException(MessageConstant.DISH_ON_SALE);
+            }
+        }
+
+        List<Long> usingSetMealIds =setMealDishMapper.getSetMeat();
+        for (Long dishId : dishIds) {
+            if (usingSetMealIds.contains(dishId)) {
+                throw new DeletionNotAllowedException(MessageConstant.DISH_BE_RELATED_BY_SETMEAL);
+            }
+        }
+
+        for (Long dishId : dishIds) {
+            dishMapper.deleteDish(dishId);
+            dishFlavorMapper.deleteByDishId(dishId);
+        }
+
+
 
     }
 }
