@@ -18,6 +18,7 @@ import com.sky.vo.DishVO;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Bean;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -82,5 +83,28 @@ public class DishServiceImpl implements DishService {
 
         dishMapper.batchDeleteDishByIds(dishIds);
         dishFlavorMapper.batchDeleteByDishIds(dishIds);
+    }
+
+    @Override
+    public DishVO getDishById(Long id) {
+        Dish dishInfo = dishMapper.getDishById(id);
+        List<DishFlavor> flavors = dishFlavorMapper.getFlavorByDishId(id);
+        DishVO dishVO = new DishVO();
+        BeanUtils.copyProperties(dishInfo, dishVO);
+        dishVO.setFlavors(flavors);
+        return dishVO;
+    }
+
+    @Override
+    public void updateDishInfo(DishDTO dishDTO) {
+        Dish dish = new Dish();
+        BeanUtils.copyProperties(dishDTO, dish);
+        dishMapper.updateDishInfo(dish);
+        dishFlavorMapper.deleteByDishId(dishDTO.getId());
+        List<DishFlavor> flavors = dishDTO.getFlavors();
+        if (flavors != null && !flavors.isEmpty()) {
+            flavors.forEach(flavor -> flavor.setDishId(dishDTO.getId()));
+            dishFlavorMapper.insertFlavorBatch(flavors);
+        }
     }
 }

@@ -37,4 +37,7 @@ public interface DishMapper {
     Dish getDishById(Long dishId);
 
     void batchDeleteDishByIds(List<Long> dishIds);
+
+    @AutoFill(value = OperationType.UPDATE)
+    void updateDishInfo(Dish dish);
 }
