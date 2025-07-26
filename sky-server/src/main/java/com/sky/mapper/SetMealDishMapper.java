@@ -12,5 +12,8 @@ import java.util.List;
 public interface SetMealDishMapper {
 
     @Select("select dish_id from setmeal_dish")
-    List<Long> getSetMeat();
+    List<Long> getSetMeal();
+
+
+    List<Long> getSetMealByDishId(List<Long> dishIds);
 }

@@ -32,4 +32,7 @@ public interface DishMapper {
 
     @Delete("delete from dish where id = #{dishId}")
     void deleteDish(Long dishId);
+
+    @Select("select * from dish where id = #{dishId}")
+    Dish getDishById(Long dishId);
 }
