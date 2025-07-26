@@ -15,7 +15,6 @@ import com.sky.mapper.SetMealDishMapper;
 import com.sky.result.PageResult;
 import com.sky.service.DishService;
 import com.sky.vo.DishVO;
-import jdk.jpackage.internal.Log;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -70,44 +69,18 @@ public class DishServiceImpl implements DishService {
     public void deleteDish(List<Long> dishIds) {
         for (Long dishId : dishIds) {
             Dish dish = dishMapper.getDishById(dishId);
-            if (dish.getStatus().equals(StatusConstant.ENABLE)){
+            if (dish.getStatus().equals(StatusConstant.ENABLE)) {
                 throw new DeletionNotAllowedException(MessageConstant.DISH_ON_SALE);
             }
         }
 
-        List<Long> setMealIds =setMealDishMapper.getSetMealByDishId(dishIds);
-        if (setMealIds != null && !setMealIds.isEmpty()){
+        List<Long> setMealIds = setMealDishMapper.getSetMealByDishId(dishIds);
+        if (setMealIds != null && !setMealIds.isEmpty()) {
             throw new DeletionNotAllowedException(MessageConstant.DISH_BE_RELATED_BY_SETMEAL);
         }
 
-        for (Long dishId : dishIds) {
-            dishMapper.deleteDish(dishId);
-            dishFlavorMapper.deleteByDishId(dishId);
-        }
 
+        dishMapper.batchDeleteDishByIds(dishIds);
+        dishFlavorMapper.batchDeleteByDishIds(dishIds);
     }
-
-//    @Override
-//    @Transactional
-//    public void deleteDish(List<Long> dishIds) {
-//        List<Long> usingDishIds = dishMapper.getDishIsUsing(StatusConstant.ENABLE);
-//        for (Long dishId : dishIds) {
-//            if (usingDishIds.contains(dishId)) {
-//                throw new DeletionNotAllowedException(MessageConstant.DISH_ON_SALE);
-//            }
-//        }
-//
-//        List<Long> usingSetMealIds =setMealDishMapper.getSetMeal();
-//        for (Long dishId : dishIds) {
-//            if (usingSetMealIds.contains(dishId)) {
-//                throw new DeletionNotAllowedException(MessageConstant.DISH_BE_RELATED_BY_SETMEAL);
-//            }
-//        }
-//
-//        for (Long dishId : dishIds) {
-//            dishMapper.deleteDish(dishId);
-//            dishFlavorMapper.deleteByDishId(dishId);
-//        }
-//
-//    }
 }

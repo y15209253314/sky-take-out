@@ -35,4 +35,6 @@ public interface DishMapper {
 
     @Select("select * from dish where id = #{dishId}")
     Dish getDishById(Long dishId);
+
+    void batchDeleteDishByIds(List<Long> dishIds);
 }
