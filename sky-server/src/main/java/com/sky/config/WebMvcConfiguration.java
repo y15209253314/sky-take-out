@@ -45,24 +45,38 @@ public class WebMvcConfiguration extends WebMvcConfigurationSupport {
                 .excludePathPatterns("/admin/employee/login");
     }
 
-    /**
-     * 通过knife4j生成接口文档
-     * @return
-     */
     @Bean
-    public Docket docket() {
+    public Docket adminDocket() {
+        ApiInfo apiInfo = getApiInfo();
+        return getDocket(apiInfo,"Admin API","com.sky.controller.admin");
+    }
+
+
+
+    @Bean
+    public Docket userDocket() {
+        ApiInfo apiInfo = getApiInfo();
+        return getDocket(apiInfo,"User API","com.sky.controller.user");
+    }
+
+    private static Docket getDocket(ApiInfo apiInfo,String groupName, String basePackage) {
+        Docket docket = new Docket(DocumentationType.SWAGGER_2)
+                .apiInfo(apiInfo)
+                .groupName(groupName)
+                .select()
+                .apis(RequestHandlerSelectors.basePackage(basePackage))
+                .paths(PathSelectors.any())
+                .build();
+        return docket;
+    }
+
+    private static ApiInfo getApiInfo() {
         ApiInfo apiInfo = new ApiInfoBuilder()
                 .title("苍穹外卖项目接口文档")
                 .version("2.0")
                 .description("苍穹外卖项目接口文档")
                 .build();
-        Docket docket = new Docket(DocumentationType.SWAGGER_2)
-                .apiInfo(apiInfo)
-                .select()
-                .apis(RequestHandlerSelectors.basePackage("com.sky.controller"))
-                .paths(PathSelectors.any())
-                .build();
-        return docket;
+        return apiInfo;
     }
 
     /**
