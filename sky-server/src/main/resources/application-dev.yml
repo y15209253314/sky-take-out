@@ -11,3 +11,8 @@ sky:
     access-key-secret: your-access-key-secret
     access-key-id: your-access-key-id
     bucket-name: your-bucket-name
+  redis:
+    host: localhost
+    port: 6379
+    password: "000000"
+    database: 0
