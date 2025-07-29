@@ -1,13 +1,13 @@
 package com.sky.config;
 
 import com.sky.interceptor.JwtTokenAdminInterceptor;
+import com.sky.interceptor.JwtTokenUserInterceptor;
 import com.sky.json.JacksonObjectMapper;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.converter.HttpMessageConverter;
-import org.springframework.http.converter.cbor.MappingJackson2CborHttpMessageConverter;
 import org.springframework.http.converter.json.MappingJackson2HttpMessageConverter;
 import org.springframework.web.servlet.config.annotation.InterceptorRegistry;
 import org.springframework.web.servlet.config.annotation.ResourceHandlerRegistry;
@@ -23,6 +23,7 @@ import java.util.List;
 
 /**
  * 配置类，注册web层相关组件
+ *
  * @author Yee
  */
 @Configuration
@@ -31,6 +32,9 @@ public class WebMvcConfiguration extends WebMvcConfigurationSupport {
 
     @Autowired
     private JwtTokenAdminInterceptor jwtTokenAdminInterceptor;
+
+    @Autowired
+    private JwtTokenUserInterceptor jwtTokenUserInterceptor;
 
     /**
      * 注册自定义拦截器
@@ -43,23 +47,27 @@ public class WebMvcConfiguration extends WebMvcConfigurationSupport {
         registry.addInterceptor(jwtTokenAdminInterceptor)
                 .addPathPatterns("/admin/**")
                 .excludePathPatterns("/admin/employee/login");
+
+        registry.addInterceptor(jwtTokenUserInterceptor)
+                .addPathPatterns("/user/**")
+                .excludePathPatterns("/user/user/login")
+                .excludePathPatterns("/user/shop/status");
     }
 
     @Bean
     public Docket adminDocket() {
         ApiInfo apiInfo = getApiInfo();
-        return getDocket(apiInfo,"Admin API","com.sky.controller.admin");
+        return getDocket(apiInfo, "Admin API", "com.sky.controller.admin");
     }
-
 
 
     @Bean
     public Docket userDocket() {
         ApiInfo apiInfo = getApiInfo();
-        return getDocket(apiInfo,"User API","com.sky.controller.user");
+        return getDocket(apiInfo, "User API", "com.sky.controller.user");
     }
 
-    private static Docket getDocket(ApiInfo apiInfo,String groupName, String basePackage) {
+    private static Docket getDocket(ApiInfo apiInfo, String groupName, String basePackage) {
         Docket docket = new Docket(DocumentationType.SWAGGER_2)
                 .apiInfo(apiInfo)
                 .groupName(groupName)
@@ -81,6 +89,7 @@ public class WebMvcConfiguration extends WebMvcConfigurationSupport {
 
     /**
      * 设置静态资源映射
+     *
      * @param registry
      */
     @Override
@@ -97,6 +106,6 @@ public class WebMvcConfiguration extends WebMvcConfigurationSupport {
         // 设置对象转换器，底层使用Jackson将Java对象转为json
         converter.setObjectMapper(new JacksonObjectMapper());
         // 将上面的消息转换器对象追加到converters中
-        converters.add(0,converter);
+        converters.add(0, converter);
     }
 }
