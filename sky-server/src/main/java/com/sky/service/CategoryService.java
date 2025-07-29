@@ -22,4 +22,5 @@ public interface CategoryService {
     void startOrStop(Integer status, Long id);
 
     void updateCategoryInfo(CategoryDTO categoryDTO);
+
 }
