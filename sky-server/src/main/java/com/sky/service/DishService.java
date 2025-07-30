@@ -25,5 +25,7 @@ public interface DishService {
     void updateDishInfo(DishDTO dishDTO);
 
     List<DishVO> listWithFlavor(Dish dish);
+
+    void startOrStop(Integer status, Long id);
 }
 
