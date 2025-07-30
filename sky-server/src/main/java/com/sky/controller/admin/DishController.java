@@ -2,6 +2,7 @@ package com.sky.controller.admin;
 
 import com.sky.dto.DishDTO;
 import com.sky.dto.DishPageQueryDTO;
+import com.sky.entity.Dish;
 import com.sky.result.PageResult;
 import com.sky.result.Result;
 import com.sky.service.DishService;
@@ -50,6 +51,16 @@ public class DishController {
 
     }
 
+    @GetMapping("/list")
+    @ApiOperation("查询菜品")
+    public Result<List<DishVO>> list(@RequestParam Long categoryId) {
+        log.info("查询菜品：{}", categoryId);
+        Dish dish = new Dish();
+        dish.setCategoryId(categoryId);
+        List<DishVO> list = dishService.listWithFlavor(dish);
+        return Result.success(list);
+    }
+
     @DeleteMapping
     @ApiOperation("批量删除菜品")
     public Result<String> deleteDish(@RequestParam List<Long> ids) {
@@ -89,6 +100,8 @@ public class DishController {
         Set keys = redisTemplate.keys(pattern);
         redisTemplate.delete(keys);
     }
+
+
 
 
 }
