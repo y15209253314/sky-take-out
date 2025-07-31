@@ -15,7 +15,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
-import java.time.LocalTime;
 import java.util.List;
 
 /**
@@ -60,6 +59,37 @@ public class ShoppingCartServiceImpl implements ShoppingCartService {
             shoppingCart.setNumber(1);
             shoppingCart.setCreateTime(LocalDateTime.now());
             shoppingCartMapper.insert2ShoppingCart(shoppingCart);
+        }
+    }
+
+    @Override
+    public List<ShoppingCart> listShoppingCart() {
+        ShoppingCart shoppingCart = ShoppingCart.builder()
+                .userId(BaseContext.getCurrentId())
+                .build();
+        return shoppingCartMapper.listShoppingCartInfo(shoppingCart);
+    }
+
+    @Override
+    public void cleanShoppingCart() {
+        shoppingCartMapper.cleanCart(BaseContext.getCurrentId());
+    }
+
+    @Override
+    public void subShoppingCart(ShoppingCartDTO shoppingCartDTO) {
+        ShoppingCart shoppingCart = new ShoppingCart();
+        BeanUtils.copyProperties(shoppingCartDTO, shoppingCart);
+        shoppingCart.setUserId(BaseContext.getCurrentId());
+        List<ShoppingCart> shoppingCarts = shoppingCartMapper.listShoppingCartInfo(shoppingCart);
+        if (!shoppingCarts.isEmpty()) {
+            ShoppingCart cart = shoppingCarts.get(0);
+            Integer number = cart.getNumber();
+            if (number == 1){
+                shoppingCartMapper.deleteById(cart.getId());
+            }else {
+                cart.setNumber(number - 1);
+                shoppingCartMapper.updateNumberById(cart);
+            }
         }
     }
 }
