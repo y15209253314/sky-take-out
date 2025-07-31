@@ -3,6 +3,9 @@ package com.sky.dto;
 import lombok.Data;
 import java.io.Serializable;
 
+/**
+ * @author Yee
+ */
 @Data
 public class ShoppingCartDTO implements Serializable {
 
