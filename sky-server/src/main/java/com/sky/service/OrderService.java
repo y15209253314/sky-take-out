@@ -33,4 +33,8 @@ public interface OrderService {
     void deliveryOrder(Long id);
 
     void completeOrder(Long id);
+
+    void paySuccess(String outTradeNo);
+
+    void reminder(Long id);
 }

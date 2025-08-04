@@ -29,4 +29,7 @@ public interface OrderMapper {
 
     @Select("select * from orders where status = #{status} and order_time < #{orderTime}")
     List<Orders> getOrderStatus(Integer  status, LocalDateTime orderTime);
+
+    @Select("select * from orders where out_trade_no = #{outTradeNo} and user_id = #{currentId}")
+    Orders getByOutTradeNo(String outTradeNo, Long currentId);
 }
