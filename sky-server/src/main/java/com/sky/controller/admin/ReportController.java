@@ -3,6 +3,7 @@ package com.sky.controller.admin;
 import com.sky.result.Result;
 import com.sky.service.ReportService;
 import com.sky.vo.OrderReportVO;
+import com.sky.vo.SalesTop10ReportVO;
 import com.sky.vo.TurnoverReportVO;
 import com.sky.vo.UserReportVO;
 import io.swagger.annotations.Api;
@@ -35,8 +36,7 @@ public class ReportController {
             @DateTimeFormat(pattern = "yyyy-MM-dd") LocalDate begin,
             @DateTimeFormat(pattern = "yyyy-MM-dd") LocalDate end) {
         log.info("查询营业额数据：{} ~ {}", begin, end);
-        TurnoverReportVO vo = reportService.getTurnoverData(begin, end);
-        return Result.success(vo);
+        return Result.success(reportService.getTurnoverData(begin, end));
     }
 
     @GetMapping("/userStatistics")
@@ -45,8 +45,7 @@ public class ReportController {
             @DateTimeFormat(pattern = "yyyy-MM-dd") LocalDate begin,
             @DateTimeFormat(pattern = "yyyy-MM-dd") LocalDate end) {
         log.info("查询用户数据：{} ~ {}", begin, end);
-        UserReportVO vo = reportService.getUserData(begin, end);
-        return Result.success(vo);
+        return Result.success(reportService.getUserData(begin, end));
     }
 
     @GetMapping("/ordersStatistics")
@@ -55,7 +54,15 @@ public class ReportController {
             @DateTimeFormat(pattern = "yyyy-MM-dd") LocalDate begin,
             @DateTimeFormat(pattern = "yyyy-MM-dd") LocalDate end) {
         log.info("查询订单数据：{} ~ {}", begin, end);
-        OrderReportVO vo = reportService.getOrderData(begin, end);
-        return Result.success(vo);
+        return Result.success(reportService.getOrderData(begin, end));
+    }
+
+    @GetMapping("/top10")
+    @ApiOperation("销量排名")
+    public Result<SalesTop10ReportVO> top10(
+            @DateTimeFormat(pattern = "yyyy-MM-dd") LocalDate begin,
+            @DateTimeFormat(pattern = "yyyy-MM-dd") LocalDate end) {
+        log.info("销量排名数据：{} ~ {}", begin, end);
+        return Result.success(reportService.getSalesTop10(begin, end));
     }
 }
