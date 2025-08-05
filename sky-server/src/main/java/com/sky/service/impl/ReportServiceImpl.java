@@ -136,7 +136,6 @@ public class ReportServiceImpl implements ReportService {
     @Override
     public SalesTop10ReportVO getSalesTop10(LocalDate begin, LocalDate end) {
 
-
         List<GoodsSalesDTO> goodsSalesList = orderMapper.getTop10(LocalDateTime.of(begin, LocalTime.MIN), LocalDateTime.of(end, LocalTime.MAX));
         List<String> nameList = goodsSalesList.stream().map(GoodsSalesDTO::getName).collect(Collectors.toList());
         List<Integer> numberList = goodsSalesList.stream().map(GoodsSalesDTO::getNumber).collect(Collectors.toList());
