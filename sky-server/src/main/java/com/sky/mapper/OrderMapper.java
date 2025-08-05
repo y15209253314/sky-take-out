@@ -8,6 +8,7 @@ import org.apache.ibatis.annotations.Select;
 
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Map;
 
 /**
  * @author Yee
@@ -32,4 +33,6 @@ public interface OrderMapper {
 
     @Select("select * from orders where out_trade_no = #{outTradeNo} and user_id = #{currentId}")
     Orders getByOutTradeNo(String outTradeNo, Long currentId);
+
+    Double getTurnoverData(Map<String, Object> map);
 }

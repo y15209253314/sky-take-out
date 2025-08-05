@@ -4,6 +4,9 @@ import com.sky.entity.AddressBook;
 
 import java.util.List;
 
+/**
+ * @author Yee
+ */
 public interface AddressBookService {
 
     List<AddressBook> list(AddressBook addressBook);
