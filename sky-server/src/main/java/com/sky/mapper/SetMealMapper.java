@@ -12,6 +12,7 @@ import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Select;
 
 import java.util.List;
+import java.util.Map;
 
 /**
  * @author Yee
@@ -44,4 +45,6 @@ public interface SetMealMapper {
 
     @AutoFill(value = OperationType.UPDATE)
     void updateSetMeal(Setmeal setmeal);
+
+    Integer countByMap(Map map);
 }
