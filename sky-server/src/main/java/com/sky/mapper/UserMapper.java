@@ -4,6 +4,8 @@ import com.sky.entity.User;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Select;
 
+import java.util.Map;
+
 /**
  * @author Yee
  */
@@ -14,4 +16,6 @@ public interface UserMapper {
     User getUserByOpenId(String openid);
 
     void insertUser(User user);
+
+    Integer countUserData(Map<String, Object> map);
 }

@@ -1,6 +1,7 @@
 package com.sky.service;
 
 import com.sky.vo.TurnoverReportVO;
+import com.sky.vo.UserReportVO;
 
 import java.time.LocalDate;
 
@@ -8,5 +9,7 @@ import java.time.LocalDate;
  * @author Yee
  */
 public interface ReportService {
-    public TurnoverReportVO getTurnoverData(LocalDate begin, LocalDate end);
+    TurnoverReportVO getTurnoverData(LocalDate begin, LocalDate end);
+
+    UserReportVO getUserData(LocalDate begin, LocalDate end);
 }
