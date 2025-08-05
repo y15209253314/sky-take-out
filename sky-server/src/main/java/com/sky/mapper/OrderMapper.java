@@ -35,4 +35,6 @@ public interface OrderMapper {
     Orders getByOutTradeNo(String outTradeNo, Long currentId);
 
     Double getTurnoverData(Map<String, Object> map);
+
+    Integer countOrderData(Map<String, Object> map);
 }
